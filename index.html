@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melany Quesada Vargas – Ingeniera en Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d0d0d;
+      --navy-mid: #1a1a1a;
+      --gold: #D4AF7A;
+      --gold-light: #e8d0a0;
+      --white: #ffffff;
+      --off-white: #111111;
+      --slate: #999999;
+      --accent: #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(13,13,13,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212,175,122,0.3);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #000000 0%, #0d0d0d 50%, #1a1a1a 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 80px 2rem 4rem;
+    }
+    .hero-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,122,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      bottom: 0; left: -50px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-welcome {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      animation: fadeDown 0.9s ease 0.1s both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      animation: fadeDown 1s ease 0.3s both;
+    }
+    .hero-quote-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+      position: relative;
+      animation: fadeDown 1s ease 0.4s both;
+    }
+    .hero-quote-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.25;
+      position: absolute;
+      top: -1.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+    .hero-quote {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: rgba(255,255,255,0.9);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-quote strong { color: var(--gold); font-style: normal; font-weight: 700; }
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeDown 1s ease 0.55s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #a8852e);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 2px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+    /* Secciones con fondo claro mantienen texto oscuro */
+    #banca .section-title, #skills .section-title { color: #1a1200; }
+    #banca .section-desc, #skills .section-desc { color: #555; }
+    #servicio .section-title { color: #1a1200; }
+    #servicio .section-desc { color: #555; }
+
+    /* ── PERFIL ── */
+    #perfil { background: var(--off-white); }
+    .perfil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .perfil-visual {
+      position: relative;
+    }
+    .perfil-card-main {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .perfil-card-main::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    }
+    .perfil-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #a8852e);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .perfil-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+    .perfil-card-role {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+    .perfil-card-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.75);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .perfil-floating {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: white;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 60px rgba(11,31,58,0.15);
+      display: flex; align-items: center; gap: 1rem;
+      min-width: 220px;
+    }
+    .perfil-floating-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--gold), #a8852e);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .perfil-floating-text strong { display: block; font-size: 0.95rem; color: var(--navy); }
+    .perfil-floating-text span { font-size: 0.75rem; color: var(--slate); }
+
+    .perfil-text p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+    .perfil-info-list { list-style: none; margin-top: 1.5rem; }
+    .perfil-info-list li {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .perfil-info-list li:last-child { border-bottom: none; }
+    .info-icon {
+      width: 32px; height: 32px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── INTERNACIONAL ── */
+    #internacional {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a1a1a 100%);
+      position: relative; overflow: hidden;
+    }
+    #internacional .section-title { color: white; }
+    #internacional .section-desc { color: rgba(255,255,255,0.6); }
+    .paises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .pais-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .pais-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+    .pais-flag { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .pais-name { color: white; font-weight: 600; font-size: 0.95rem; }
+    .pais-desc { color: rgba(255,255,255,0.45); font-size: 0.75rem; margin-top: 0.25rem; }
+    .intl-highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .intl-highlight {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .intl-highlight-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .intl-highlight h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .intl-highlight p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── BANCA ── */
+    #banca { background: white; }
+    .banca-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .banca-features { display: flex; flex-direction: column; gap: 1.5rem; }
+    .banca-feature {
+      display: flex; gap: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(11,31,58,0.08);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .banca-feature:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.12);
+    }
+    .banca-feature-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy), #2a1a00);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .banca-feature h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+    .banca-feature p { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+    .banca-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a1a00 100%);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      color: white;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .banca-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .banca-logo-area {
+      position: relative; z-index: 2;
+    }
+    .banca-bank-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .banca-bank-badge svg { flex-shrink: 0; }
+    .banca-visual p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 1.5rem;
+      font-style: italic;
+    }
+    .banca-stars {
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      margin-top: 1.5rem;
+    }
+
+    /* ── EXPERIENCIA ── */
+    #experiencia { background: var(--off-white); }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item {
+      padding-left: 60px;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 11px; top: 6px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+    }
+    .timeline-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(11,31,58,0.07);
+      box-shadow: 0 2px 20px rgba(11,31,58,0.05);
+      transition: box-shadow 0.2s;
+    }
+    .timeline-card:hover { box-shadow: 0 8px 40px rgba(11,31,58,0.1); }
+    .timeline-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-role { font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+    .timeline-period {
+      background: rgba(201,168,76,0.12);
+      color: #8a6a1a;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .timeline-company { color: var(--gold); font-weight: 600; font-size: 0.95rem; margin-bottom: 1rem; }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li {
+      display: flex; gap: 0.75rem;
+      padding: 0.35rem 0;
+      color: var(--slate);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .timeline-bullets li::before {
+      content: '▸';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: white; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .skill-category {
+      background: var(--off-white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(11,31,58,0.07);
+    }
+    .skill-category-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: white;
+      border: 1px solid rgba(11,31,58,0.1);
+      color: var(--navy);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .skill-tag:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+    .skill-tag.highlight {
+      background: linear-gradient(135deg, var(--navy), #2a1a00);
+      color: white;
+      border-color: transparent;
+    }
+
+    /* ── CLIENTE / SERVICIO ── */
+    #servicio {
+      background: linear-gradient(135deg, #f0e8d5 0%, #fdf8ef 100%);
+    }
+    .servicio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .servicio-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 20px rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .servicio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.2);
+    }
+    .servicio-icon {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy), #2a1a00);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .servicio-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .servicio-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+
+    /* ── CERTIFICACIONES ── */
+    #certificaciones { background: var(--off-white); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .cert-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      border: 1px solid rgba(11,31,58,0.07);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cert-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.12);
+    }
+    .cert-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), #a8852e);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cert-name { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; line-height: 1.4; }
+    .cert-issuer { font-size: 0.78rem; color: var(--slate); }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: linear-gradient(135deg, var(--navy) 0%, #000000 100%);
+      text-align: center;
+    }
+    #contacto .section-title { color: white; }
+    #contacto .section-desc { color: rgba(255,255,255,0.6); margin: 0 auto 3rem; }
+    .contact-cards {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center; margin-bottom: 3rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 1.5rem 2rem;
+      color: white;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: border-color 0.2s, background 0.2s;
+      min-width: 220px;
+    }
+    .contact-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+    .contact-card-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-card strong { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+    .contact-card span { font-size: 0.95rem; color: white; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #000000;
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet grande / iPad Pro (max 1024px) */
+    @media (max-width: 1024px) {
+      .perfil-grid { gap: 2.5rem; }
+      .banca-grid { gap: 2.5rem; }
+      .intl-highlight-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .certs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tablet / iPad (max 768px) */
+    @media (max-width: 768px) {
+      /* Nav — ocultar links, solo logo */
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+
+      /* Secciones */
+      section { padding: 3.5rem 1.25rem; }
+
+      /* Hero */
+      .hero-content { padding: 0 0.5rem; }
+      .hero-quote-card { padding: 1.5rem 1.5rem; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+
+      /* Stats bar */
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0;
+      }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
+      .stat-item:last-child { border-bottom: none; }
+
+      /* Grids a 1 columna */
+      .perfil-grid,
+      .banca-grid { grid-template-columns: 1fr; }
+      .perfil-floating { display: none; }
+
+      /* Internacional */
+      .paises-grid { grid-template-columns: repeat(3, 1fr); }
+      .intl-highlight-grid { grid-template-columns: 1fr; }
+
+      /* Skills */
+      .skills-grid { grid-template-columns: 1fr; }
+
+      /* Servicio */
+      .servicio-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Certs */
+      .certs-grid { grid-template-columns: 1fr; }
+
+      /* Contacto */
+      .contact-cards { flex-direction: column; align-items: center; }
+      .contact-card { width: 100%; max-width: 360px; justify-content: flex-start; }
+    }
+
+    /* Móvil (max 480px) */
+    @media (max-width: 480px) {
+      section { padding: 3rem 1rem; }
+
+      /* Hero más compacto */
+      .hero-badge { font-size: 0.7rem; padding: 0.35rem 0.9rem; }
+      .hero-quote-card { padding: 1.25rem 1rem; margin-bottom: 2rem; }
+      .hero-cta { gap: 0.75rem; }
+
+      /* Stats en columna única */
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-item { border-right: none !important; }
+      .stat-number { font-size: 2.2rem; }
+
+      /* Países: 2 por fila */
+      .paises-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Servicio: 1 por fila */
+      .servicio-grid { grid-template-columns: 1fr; }
+
+      /* Timeline sin padding excesivo */
+      .timeline::before { left: 14px; }
+      .timeline-item { padding-left: 44px; }
+      .timeline-dot { left: 5px; }
+      .timeline-card { padding: 1.25rem; }
+      .timeline-header { flex-direction: column; gap: 0.4rem; }
+
+      /* Perfil card más compacto */
+      .perfil-card-main { padding: 2rem 1.5rem; }
+
+      /* Banca feature */
+      .banca-feature { flex-direction: column; gap: 0.75rem; }
+
+      /* Cert card */
+      .cert-card { padding: 1.25rem; }
+
+      /* Contact cards */
+      .contact-card { min-width: unset; }
+
+      /* Footer */
+      footer { font-size: 0.72rem; padding: 1.5rem 1rem; }
+    }
+
+    /* Móvil muy pequeño (max 360px) */
+    @media (max-width: 360px) {
+      .hero-name { font-size: 2.2rem; }
+      .paises-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-logo { font-size: 0.95rem; }
+    }
+
+    /* Menú hamburguesa para móvil */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0.5rem;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(13,13,13,0.98);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem 1.5rem 2rem;
+      z-index: 999;
+      border-bottom: 1px solid rgba(212,175,122,0.2);
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">MQV</div>
+  <ul class="nav-links">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#internacional">Internacional</a></li>
+    <li><a href="#banca">Banca</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#certificaciones">Certificaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Menú móvil -->
+<div class="nav-mobile" id="navMobile">
+  <a href="#perfil" onclick="closeMobileMenu()">Perfil</a>
+  <a href="#internacional" onclick="closeMobileMenu()">Internacional</a>
+  <a href="#banca" onclick="closeMobileMenu()">Banca</a>
+  <a href="#experiencia" onclick="closeMobileMenu()">Experiencia</a>
+  <a href="#certificaciones" onclick="closeMobileMenu()">Certificaciones</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M6 3.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Portafolio Profesional 2026
+    </div>
+    <p class="hero-welcome">Bienvenidos al portafolio de</p>
+    <h1 class="hero-name">Ingeniera<br><span>Melany Quesada Vargas</span></h1>
+    <p class="hero-title">Ingeniera en Sistemas de Computación · Analista Programador</p>
+    <div class="hero-quote-card">
+      <p class="hero-quote">
+        En el mundo de hoy, <strong>lo verdaderamente valioso no es un papel con títulos</strong> —
+        es la capacidad de transformar desafíos complejos en soluciones reales.
+        Lo que importa son los <strong>resultados que puedes demostrar</strong>,
+        los sistemas que has construido y la confianza que has ganado.
+      </p>
+    </div>
+    <div class="hero-cta">
+      <a href="#experiencia" class="btn-primary">Ver mi trayectoria</a>
+      <a href="#contacto" class="btn-outline">Contáctame</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">5+</span>
+    <span class="stat-label">Años de experiencia</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">6</span>
+    <span class="stat-label">Países de operación</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">BAC</span>
+    <span class="stat-label">LATAM · Sector bancario</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">7</span>
+    <span class="stat-label">Certificaciones</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">24/7</span>
+    <span class="stat-label">Operación ATM regional</span>
+  </div>
+</div>
+
+<!-- ── PERFIL ── -->
+<section id="perfil">
+  <div class="container">
+    <div class="perfil-grid">
+      <div class="perfil-visual reveal">
+        <div class="perfil-card-main">
+          <div class="perfil-avatar">MQ</div>
+          <div class="perfil-card-name">Melany Quesada Vargas</div>
+          <div class="perfil-card-role">Ingeniera en Sistemas · Analista Programador</div>
+          <div class="perfil-card-tags">
+            <span class="tag">AS400 / IBM iSeries</span>
+            <span class="tag">C# · ASP.NET</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Banca Regional</span>
+            <span class="tag">ATMs</span>
+            <span class="tag">IA Aplicada</span>
+            <span class="tag">Scrum</span>
+            <span class="tag">Centroamérica</span>
+          </div>
+        </div>
+        <div class="perfil-floating">
+          <div class="perfil-floating-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21.02 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="perfil-floating-text">
+            <strong>Disponible para proyectos</strong>
+            <span>Grecia, Costa Rica · Remoto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfil-text reveal">
+        <div class="section-label">Perfil Profesional</div>
+        <h2 class="section-title">Analítica, proactiva<br>y orientada a resultados</h2>
+        <p>Ingeniera en Sistemas de Computación con más de 5 años de experiencia como Analista Programador en el sector financiero y bancario regional. Profesional con sólida capacidad de aprendizaje continuo y adaptación a nuevas tecnologías.</p>
+        <p>Destaco por mi liderazgo en proyectos críticos, gestión de proveedores internacionales y coordinación con equipos multiculturales en toda Centroamérica, combinando habilidades técnicas con competencias clave en comunicación y resolución de problemas.</p>
+        <ul class="perfil-info-list">
+          <li>
+            <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            Grecia, Costa Rica
+          </li>
+          <li>
+            <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            BAC LATAM — Regional Centroamérica
+          </li>
+          <li>
+            <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.13 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.19a16 16 0 0 0 5.72 5.72l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg></div>
+            +506 6396-8033
+          </li>
+          <li>
+            <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            mquesada.11@icloud.com
+          </li>
+          <li>
+            <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            Español (Nativo) · Inglés (B1 Intermedio)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTERNACIONAL ── -->
+<section id="internacional">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold-light)">Presencia Internacional</div>
+    <h2 class="section-title">Operaciones en<br>toda Centroamérica</h2>
+    <p class="section-desc">Más que un CV — son proyectos reales entregados en seis países, coordinando con equipos y proveedores internacionales bajo estándares bancarios de alta exigencia.</p>
+
+    <div class="paises-grid reveal">
+      <div class="pais-card">
+        <div class="pais-flag">🇨🇷</div>
+        <div class="pais-name">Costa Rica</div>
+        <div class="pais-desc">Base de operaciones</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇭🇳</div>
+        <div class="pais-name">Honduras</div>
+        <div class="pais-desc">ATMs regionales</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇵🇦</div>
+        <div class="pais-name">Panamá</div>
+        <div class="pais-desc">ATMs regionales</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇸🇻</div>
+        <div class="pais-name">El Salvador</div>
+        <div class="pais-desc">ATMs regionales</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇬🇹</div>
+        <div class="pais-name">Guatemala</div>
+        <div class="pais-desc">ATMs · Cumplimiento</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇳🇮</div>
+        <div class="pais-name">Nicaragua</div>
+        <div class="pais-desc">ATMs · Cumplimiento</div>
+      </div>
+      <div class="pais-card">
+        <div class="pais-flag">🇲🇽</div>
+        <div class="pais-name">México</div>
+        <div class="pais-desc">Instacredit regional</div>
+      </div>
+    </div>
+
+    <div class="intl-highlight-grid reveal">
+      <div class="intl-highlight">
+        <div class="intl-highlight-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Gestión de proveedores internacionales</h3>
+        <p>Coordinación directa con proveedores de hardware y software de ATMs en distintos países, asegurando SLAs, cronogramas y estándares del banco.</p>
+      </div>
+      <div class="intl-highlight">
+        <div class="intl-highlight-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Equipos multiculturales</h3>
+        <p>Colaboración constante con equipos de múltiples países y culturas, logrando comunicación efectiva y entrega de proyectos en ambientes de alta presión.</p>
+      </div>
+      <div class="intl-highlight">
+        <div class="intl-highlight-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Migración regional de ATMs</h3>
+        <p>Líder técnica del proyecto de modernización del software dispensador de cajeros automáticos en los seis países, desde el diseño hasta producción.</p>
+      </div>
+      <div class="intl-highlight">
+        <div class="intl-highlight-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Sistemas replicados</h3>
+        <p>Diseño e implementación de sistemas en Instacredit replicados exitosamente en Nicaragua, Guatemala y México, demostrando impacto regional real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BANCA ── -->
+<section id="banca">
+  <div class="container">
+    <div class="banca-grid">
+      <div class="reveal">
+        <div class="section-label">Sector Financiero</div>
+        <h2 class="section-title">La confianza del sector bancario respalda mi trabajo</h2>
+        <p class="section-desc">Operar en una institución bancaria regional como BAC LATAM no es solo un empleo — es un sello de confianza, responsabilidad y excelencia técnica.</p>
+        <div class="banca-features">
+          <div class="banca-feature">
+            <div class="banca-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <h3>BAC LATAM — Regional</h3>
+              <p>Más de 3 años operando la plataforma de cajeros automáticos y tarjetas para toda la región centroamericana en AS400 / IBM iSeries.</p>
+            </div>
+          </div>
+          <div class="banca-feature">
+            <div class="banca-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Cumplimiento normativo</h3>
+              <p>Colaboración con equipos de seguridad, riesgo, operaciones y cumplimiento normativo a nivel regional.</p>
+            </div>
+          </div>
+          <div class="banca-feature">
+            <div class="banca-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Disponibilidad 24/7</h3>
+              <p>Gestión de incidentes en producción a nivel regional con diagnóstico de causa raíz y soluciones definitivas que minimizan el impacto operativo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="banca-visual reveal">
+        <div class="banca-logo-area">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin-bottom:1rem">
+            <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.1)"/>
+            <path d="M10 38h36M14 38V24M22 38V24M30 38V24M38 38V24M10 24l18-12 18 12" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="banca-bank-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            BAC LATAM · Sector Bancario
+          </div>
+          <div class="banca-bank-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Instacredit · Finanzas Regionales
+          </div>
+          <p>"Trabajar en banca regional requiere precisión, responsabilidad y cero margen de error. Cada línea de código afecta la vida financiera de miles de personas."</p>
+          <div class="banca-stars">★ ★ ★ ★ ★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICIO AL CLIENTE ── -->
+<section id="servicio">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3rem">
+      <div class="section-label" style="justify-content:center">Competencias Clave</div>
+      <h2 class="section-title">Habilidades que marcan<br>la diferencia</h2>
+      <p class="section-desc" style="margin:0 auto 0">Más allá del código: las competencias humanas y comunicativas que hacen que los proyectos realmente funcionen.</p>
+    </div>
+    <div class="servicio-grid reveal">
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Servicio al Cliente</h3>
+        <p>Atención de casos por tickets, correo y llamadas. Capacitación a usuarios finales y personal de nuevo ingreso con enfoque en claridad y empatía.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Redacción Técnica</h3>
+        <p>Documentación técnica y funcional de alta calidad: manuales de operación, procedimientos de despliegue y bases de conocimiento del equipo.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Liderazgo de Proyectos</h3>
+        <p>Desde el levantamiento de requerimientos hasta el despliegue en producción, coordinando equipos multidisciplinarios y proveedores internacionales.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Manejo bajo presión</h3>
+        <p>Diagnóstico ágil de incidentes críticos en producción 24/7, con capacidad de tomar decisiones rápidas y efectivas bajo alta presión operativa.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <h3>Inteligencia Artificial</h3>
+        <p>Uso de Microsoft Copilot y Claude (Anthropic) para acelerar análisis, desarrollo, documentación y diagnóstico de incidentes.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Comunicación con Stakeholders</h3>
+        <p>Capacidad de comunicar conceptos técnicos complejos a áreas de negocio, seguridad, riesgo y cumplimiento normativo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCIA ── -->
+<section id="experiencia">
+  <div class="container">
+    <div class="section-label">Trayectoria</div>
+    <h2 class="section-title">Experiencia Profesional</h2>
+    <p class="section-desc">Proyectos reales, sistemas en producción, impacto medible.</p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Analista Programador</div>
+            <div class="timeline-period">2022 – Presente</div>
+          </div>
+          <div class="timeline-company">BAC LATAM – Regional Centroamérica · Cajeros Automáticos y Tarjetas · AS400 / IBM iSeries</div>
+          <ul class="timeline-bullets">
+            <li>Líder técnica del proyecto de modernización y migración del software dispensador de cajeros automáticos en los seis países de la región, coordinando con proveedores internacionales, equipos de operaciones y áreas de negocio.</li>
+            <li>Desarrollo y mantenimiento de flujos transaccionales de ATMs en Builder, garantizando alta disponibilidad y experiencia consistente para el cliente final.</li>
+            <li>Implementación y configuración de AZ7 sobre AS400 / IBM iSeries para la integración entre los cajeros automáticos y el switch transaccional regional.</li>
+            <li>Gestión y coordinación con proveedores de hardware y software de ATM en distintos países, asegurando el cumplimiento de cronogramas, SLAs y estándares de calidad del banco.</li>
+            <li>Análisis de incidentes en producción a nivel regional, diagnóstico de causa raíz y aplicación de soluciones definitivas para minimizar el impacto en la operación 24/7 de los ATMs.</li>
+            <li>Uso de Inteligencia Artificial (Microsoft Copilot y Claude) para acelerar análisis, desarrollo, documentación técnica y atención de incidentes en producción.</li>
+            <li>Colaboración estrecha con equipos de seguridad, riesgo, operaciones y cumplimiento normativo regional.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Analista de Sistemas Jr.</div>
+            <div class="timeline-period">2021 – 2022</div>
+          </div>
+          <div class="timeline-company">Instacredit · Costa Rica | Operaciones Regionales</div>
+          <ul class="timeline-bullets">
+            <li>Desarrollo y mantenimiento de contratos, plantillas y componentes web con HTML, CSS y JavaScript para múltiples productos financieros.</li>
+            <li>Administración y consultas sobre motores de base de datos Informix y SQL Server, incluyendo querys complejos para cierres contables mensuales.</li>
+            <li>Líder del proyecto de optimización de reportes y cargas masivas mediante Shells programados en Informix, reduciendo significativamente los tiempos de procesamiento.</li>
+            <li>Diseño e implementación de un sistema para la carga masiva automatizada de listas de cumplimiento (ONU, OFAC y otras), replicado en Nicaragua, Guatemala y México.</li>
+            <li>Capacitación a personal de nuevo ingreso y usuarios finales; soporte al cliente por tickets, correo y llamadas.</li>
+            <li>QA y aseguramiento de calidad, RPA (Robotic Process Automation) y documentación completa de proyectos y procedimientos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Desarrolladora — Proyecto de Graduación</div>
+            <div class="timeline-period">2019 – 2020</div>
+          </div>
+          <div class="timeline-company">Universidad Fidélitas / Tribunal Ambiental Administrativo (TAA) · Los Yoses, San José</div>
+          <ul class="timeline-bullets">
+            <li>Análisis, diseño y desarrollo del Sistema de Control de Inventario y Repositorio de Oficios para el TAA, utilizando C# y ASP.NET con SQL Server.</li>
+            <li>Levantamiento de requerimientos con la presidencia del TAA, diseño de arquitectura de la solución y despliegue en ambiente institucional.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Stack Tecnológico</div>
+    <h2 class="section-title">Competencias Técnicas</h2>
+    <p class="section-desc">Herramientas y tecnologías con las que trabajo día a día en entornos bancarios de alta exigencia.</p>
+    <div class="skills-grid reveal">
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Plataformas y Sistemas
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">AS400 / IBM iSeries</span>
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">AZ7</span>
+          <span class="skill-tag">Builder ATMs</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Lenguajes y Desarrollo
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">C# · ASP.NET</span>
+          <span class="skill-tag">RPG (AS400)</span>
+          <span class="skill-tag">HTML5 · CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">jQuery · AJAX</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Bases de Datos
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">SQL Server · T-SQL</span>
+          <span class="skill-tag">Informix</span>
+          <span class="skill-tag">Querys de Conciliación</span>
+          <span class="skill-tag">Cierres Contables</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          Inteligencia Artificial
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Microsoft Copilot</span>
+          <span class="skill-tag highlight">Claude (Anthropic)</span>
+          <span class="skill-tag">Análisis de requerimientos</span>
+          <span class="skill-tag">Generación de código</span>
+          <span class="skill-tag">Diagnóstico de incidentes</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Metodologías y Herramientas
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Scrum</span>
+          <span class="skill-tag">Microsoft 365</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">RPA</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Habilidades Blandas
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Liderazgo de proyectos</span>
+          <span class="skill-tag">Comunicación con stakeholders</span>
+          <span class="skill-tag">Gestión de proveedores</span>
+          <span class="skill-tag">Resolución de problemas</span>
+          <span class="skill-tag">Manejo del estrés</span>
+          <span class="skill-tag">Capacitación de equipos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICACIONES ── -->
+<section id="certificaciones">
+  <div class="container">
+    <div class="section-label">Formación continua</div>
+    <h2 class="section-title">Certificaciones y Educación</h2>
+    <p class="section-desc">Comprometida con el aprendizaje continuo y la actualización constante en tecnología y seguridad.</p>
+
+    <div style="margin-bottom:2rem">
+      <div class="timeline-card reveal" style="margin-bottom:1.5rem; background:linear-gradient(135deg, var(--navy) 0%, #2a1a00 100%)">
+        <div style="display:flex; gap:1rem; align-items:center">
+          <div style="width:60px;height:60px;background:rgba(201,168,76,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div style="color:white;font-weight:700;font-size:1.1rem;">Bachillerato en Ingeniería en Sistemas de Computación</div>
+            <div style="color:var(--gold);font-size:0.85rem;margin-top:0.25rem;">Universidad Fidélitas · Acreditada por SINAES · 2017 – 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="certs-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Scrum Foundation Professional Certificate (SFPC)</div>
+          <div class="cert-issuer">CertiProf</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">CCNA Routing & Switching – Principios Básicos de Routing y Switching</div>
+          <div class="cert-issuer">Cisco Networking Academy / Universidad Fidélitas</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">CCNA Switching & Routing – Introducción a Redes</div>
+          <div class="cert-issuer">Cisco Networking Academy / Universidad Fidélitas</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">NSE 1 y NSE 2 – Network Security Associate</div>
+          <div class="cert-issuer">Fortinet / Universidad Fidélitas</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Introducción a la Ciberseguridad</div>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Big Data: El Impacto de los Datos Masivos en la Sociedad Actual</div>
+          <div class="cert-issuer">Universidad Autónoma de Barcelona – Coursera</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Inglés Conversacional Básico</div>
+          <div class="cert-issuer">Centro Nacional para la Enseñanza de Idiomas (CNI)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold-light);justify-content:center">Trabajemos juntos</div>
+    <h2 class="section-title">¿Lista para crear valor?</h2>
+    <p class="section-desc">Si buscas una profesional que combine experticia técnica, liderazgo, visión internacional y resultados comprobables — estoy disponible para conversar.</p>
+    <div class="contact-cards">
+      <a href="tel:+50663968033" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.13 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.19a16 16 0 0 0 5.72 5.72l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+        </div>
+        <div>
+          <strong>Teléfono</strong>
+          <span>+506 6396-8033</span>
+        </div>
+      </a>
+      <a href="mailto:mquesada.11@icloud.com" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <strong>Correo Electrónico</strong>
+          <span>mquesada.11@icloud.com</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/melanyquesada-vargas-177645144" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <strong>LinkedIn</strong>
+          <span>melanyquesada-vargas</span>
+        </div>
+      </a>
+      <div class="contact-card" style="cursor:default">
+        <div class="contact-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <strong>Ubicación</strong>
+          <span>Grecia, Costa Rica</span>
+        </div>
+      </div>
+    </div>
+    <a href="mailto:mquesada.11@icloud.com" class="btn-primary" style="display:inline-block">Enviar mensaje</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <span>Melany Yuliana Quesada Vargas</span> · Ingeniera en Sistemas de Computación · Grecia, Costa Rica</p>
+</footer>
+
+<script>
+  // Menú hamburguesa
+  const hamburger = document.getElementById('hamburger');
+  const navMobile = document.getElementById('navMobile');
+  hamburger.addEventListener('click', () => {
+    navMobile.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    const isOpen = navMobile.classList.contains('open');
+    spans[0].style.transform = isOpen ? 'translateY(7px) rotate(45deg)' : '';
+    spans[1].style.opacity = isOpen ? '0' : '1';
+    spans[2].style.transform = isOpen ? 'translateY(-7px) rotate(-45deg)' : '';
+  });
+  function closeMobileMenu() {
+    navMobile.classList.remove('open');
+    hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = '1'; });
+  }
+
+  // Intersection Observer para animaciones reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll efecto
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+  });
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)'
+        : 'rgba(255,255,255,0.8)';
+    });
+  });
+</script>
+
+</body>
+</html>
